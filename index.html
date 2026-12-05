@@ -7,12 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#3b3b3b}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#3b3b3b;touch-action:pan-x pan-y}
     .header{display:flex;align-items:center;background-color:#000;padding:14px 24px;border-bottom:1px solid #333;top:0;z-index:1000;position:fixed;width:100%;height:60px}
     .header img{height:30px;width:auto;user-select:none}
     #videos{display:flex;flex-direction:row;gap:30px;width:100%;margin:90px 0;flex-wrap:wrap;justify-content:center;padding:0 20px}
-    .video-container{background:#fff;border-radius:12px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 4px 12px rgba(0,0,0,.1);width:100%;max-width:500px}
-    .video-container:hover{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+    .video-container{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);width:100%;max-width:500px}
     .title{padding:16px;font-size:18px;font-weight:500;color:#333}
     .responsive-video{position:relative;padding-bottom:56.25%;height:0}
     .responsive-video iframe{position:absolute;width:100%;height:100%;border:none;top:0;left:0}
@@ -32,7 +31,6 @@
     Developed By Divyesh Desai
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const videos = [
       { id: 'bQD0ZMyuDE4', title: 'Shri Ganesh Laxmi Stotram' },
@@ -57,29 +55,33 @@
       { id: 'IHCY_KuLtXg', title: 'Guru Kavacha Stotram' },
     ];
 
-    // 1. Videos list ko HTML me render karein
+    // 1. HTML containers banayein
     document.getElementById('videos').innerHTML = videos.map((v, i) => `
-      <div class="video-container">
-        <div class="responsive-video">
-          <iframe id="player-${i}" src="https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
+      <div class="video-container" id="card-${i}">
+        <div class="responsive-video"><div id="player-${i}"></div></div>
         <div class="title">${i + 1}. ${v.title}</div>
       </div>
     `).join('');
 
-    // 2. Ek video khatam hone par agla automatic chalayein
-    function onYouTubeIframeAPIReady() {
-      const players = videos.map((_, i) => new YT.Player(`player-${i}`, {
+    // 2. YouTube API load karein aur players initialize karein
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = () => {
+      const players = videos.map((v, i) => new YT.Player(`player-${i}`, {
+        videoId: v.id,
+        playerVars: { rel: 0, playsinline: 1 },
         events: {
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.ENDED && players[i + 1]) {
+              document.getElementById(`card-${i + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
               players[i + 1].playVideo();
-              document.getElementById(`player-${i + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
           }
         }
       }));
-    }
+    };
   </script>
 </body>
 
