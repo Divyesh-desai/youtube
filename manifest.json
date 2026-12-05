@@ -1,18 +1,18 @@
 {
   "name": "YouTube Shortlist",
-  "short_name": "YT Shortlist",
+  "short_name": "YouTube",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#3b3b3b",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "logo.png",
+      "src": "favicon.jpg",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "logo.png",
+      "src": "favicon.jpg",
       "sizes": "512x512",
       "type": "image/png"
     }
