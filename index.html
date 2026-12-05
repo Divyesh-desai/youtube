@@ -41,10 +41,10 @@
       { id: 'YnPJMBNaXzk', title: 'दुर्गा कवच ' },
       { id: 'EHXjgde7nvM', title: 'યમુનાષ્ટક Yamunashtak Gujarati' },
       { id: 'exhH8mKc3Dc', title: 'Om Aim Hrim Klim Chamundaye Vichche' },
-      { id: 'AIOTIR7Awb4', title: 'Vishnu Sahasranam' },
+      { id: 'AIOTIR7Awb4', title: 'Vishnu Sahasranam', speed: 1.25 },
       { id: '3oLoJ4_BvGk', title: 'Lakshmi Kavach' },
       { id: 'lyonVs2PgCk', title: 'Shri Suktam' },
-      { id: '9q8kkmCa9GY', title: 'Hanuman Chalisa' },
+      { id: '9q8kkmCa9GY', title: 'Hanuman Chalisa', speed: 1.25 },
       { id: '_ZVe-pU2Fy0', title: 'Parvati Panchak Stotram' },
       { id: 'cbrxic1IpGM', title: 'Mangal Chandika Stotram' },
       { id: 'QAHIoBaIukU', title: 'Patni Manorama Dehi Mantra' },
@@ -72,16 +72,14 @@
         playerVars: { rel: 0, playsinline: 1, vq: 'tiny' },
         events: {
           onReady: (e) => {
-            e.target.setPlaybackRate(1.75);
+            e.target.setPlaybackRate(v.speed || 1.75);
             e.target.setPlaybackQuality('tiny');
           },
           onStateChange: (e) => {
-            // Video play hote hi 1.75x speed aur 144p ('tiny') set karein
             if (e.data === YT.PlayerState.PLAYING) {
-              e.target.setPlaybackRate(1.75);
+              e.target.setPlaybackRate(v.speed || 1.75);
               e.target.setPlaybackQuality('tiny');
             }
-            // Video khatam hone par agla video play karein
             if (e.data === YT.PlayerState.ENDED && players[i + 1]) {
               document.getElementById(`card-${i + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
               players[i + 1].playVideo();
