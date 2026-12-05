@@ -55,7 +55,6 @@
       { id: 'IHCY_KuLtXg', title: 'Guru Kavacha Stotram' },
     ];
 
-    // 1. HTML containers banayein
     document.getElementById('videos').innerHTML = videos.map((v, i) => `
       <div class="video-container" id="card-${i}">
         <div class="responsive-video"><div id="player-${i}"></div></div>
@@ -63,7 +62,6 @@
       </div>
     `).join('');
 
-    // 2. YouTube API load karein aur players initialize karein
     const tag = document.createElement('script');
     tag.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(tag);
@@ -71,9 +69,19 @@
     window.onYouTubeIframeAPIReady = () => {
       const players = videos.map((v, i) => new YT.Player(`player-${i}`, {
         videoId: v.id,
-        playerVars: { rel: 0, playsinline: 1 },
+        playerVars: { rel: 0, playsinline: 1, vq: 'tiny' },
         events: {
+          onReady: (e) => {
+            e.target.setPlaybackRate(1.75);
+            e.target.setPlaybackQuality('tiny');
+          },
           onStateChange: (e) => {
+            // Video play hote hi 1.75x speed aur 144p ('tiny') set karein
+            if (e.data === YT.PlayerState.PLAYING) {
+              e.target.setPlaybackRate(1.75);
+              e.target.setPlaybackQuality('tiny');
+            }
+            // Video khatam hone par agla video play karein
             if (e.data === YT.PlayerState.ENDED && players[i + 1]) {
               document.getElementById(`card-${i + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
               players[i + 1].playVideo();
